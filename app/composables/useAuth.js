@@ -1,4 +1,3 @@
-// composables/useAuth.ts
 export const useAuth = () => {
   const user = useState("user", () => useCookie("user").value || null);
   const cookie = useCookie("user");

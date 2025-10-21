@@ -4,7 +4,7 @@ const user = useState("user");
 
 onMounted(async () => {
   try {
-    const { data } = await useFetch("/api/init");
+    const { data, error } = await useFetch("/api/init");
     if (data.value?.success) {
       if (user.value) {
         router.push("/dashboard");
@@ -12,7 +12,7 @@ onMounted(async () => {
         router.push("/login");
       }
     } else {
-      console.error("Database init failed");
+      console.error("Database init failed:", error);
     }
   } catch (err) {
     console.error("Error initializing DB:", err);

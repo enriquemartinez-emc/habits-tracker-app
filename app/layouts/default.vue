@@ -1,5 +1,12 @@
 <script setup>
+const { user, logout } = useAuth();
+const router = useRouter();
 const drawer = ref(true);
+
+async function handleLogout() {
+  await logout();
+  router.push("/dashboard");
+}
 </script>
 
 <template>
@@ -11,7 +18,7 @@ const drawer = ref(true);
             lines="two"
             prepend-avatar="https://randomuser.me/api/portraits/men/81.jpg"
             subtitle="Logged in"
-            title="Lautaro Martinez"
+            :title="user.name"
           ></v-list-item>
         </template>
 
@@ -36,7 +43,7 @@ const drawer = ref(true);
 
         <template v-slot:append>
           <div class="pa-2">
-            <v-btn color="primary" block> Logout </v-btn>
+            <v-btn color="primary" block @click="handleLogout"> Logout </v-btn>
           </div>
         </template>
       </v-navigation-drawer>

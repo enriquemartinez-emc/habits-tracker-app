@@ -1,4 +1,8 @@
 <script setup>
+definePageMeta({
+  layout: false, // disables default layout
+});
+
 const email = ref("");
 const password = ref("");
 const error = ref(null);
