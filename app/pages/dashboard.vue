@@ -3,6 +3,13 @@ const { user, logout } = useAuth();
 if (!user.value) await navigateTo("/login");
 
 const { data: habits, refresh } = await useFetch("/api/habits");
+
+const toggleHabit = async (id) => {
+  await $fetch(`/api/habits/${id}`, {
+    method: "PUT",
+  });
+  refresh();
+};
 </script>
 
 <template>
@@ -12,7 +19,11 @@ const { data: habits, refresh } = await useFetch("/api/habits");
         <v-card title="Your Habits">
           <v-list>
             <v-list-item v-for="habit in habits" :key="habit.id">
-              <v-list-item-title>{{ habit.name }}</v-list-item-title>
+              <v-checkbox
+                v-model="habit.completed"
+                :label="habit.name"
+                @change="() => toggleHabit(habit.id)"
+              />
               <v-list-item-subtitle
                 >{{ habit.frequency }} -
                 {{ habit.description }}</v-list-item-subtitle
