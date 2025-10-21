@@ -15,7 +15,10 @@ const toggleHabit = async (id) => {
 <template>
   <v-container>
     <v-row>
-      <v-col cols="12">
+      <v-col cols="12" md="6">
+        <HabitChart :habits="habits" />
+      </v-col>
+      <v-col cols="12" md="6">
         <v-card title="Your Habits">
           <v-list>
             <v-list-item v-for="habit in habits" :key="habit.id">
