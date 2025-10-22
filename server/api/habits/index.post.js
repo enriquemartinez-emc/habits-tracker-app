@@ -1,8 +1,8 @@
 import { getDB } from "~~/server/utils/db";
 
 export default defineEventHandler(async (event) => {
-  const user = useState("user");
-  if (!user.value) {
+  const session = await getUserSession(event);
+  if (!session.user) {
     throw createError({ statusCode: 401, statusMessage: "Unauthorized" });
   }
 
@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
   const db = await getDB();
   await db.run(
     "INSERT INTO habits (name, description, frequency, user_id) VALUES (?, ?, ?, ?)",
-    [body.name, body.description, body.frequency, user.value.id]
+    [body.name, body.description, body.frequency, session.user.id]
   );
   return { success: true };
 });

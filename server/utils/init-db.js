@@ -1,7 +1,7 @@
 import { getDB } from "./db";
-import bcrypt from "bcrypt";
+import crypto from "crypto";
 
-export async function initDB() {
+export async function initDB(hashedPassword1, hashedPassword2) {
   console.log("Database tables creation initiated.");
   const db = await getDB();
 
@@ -34,15 +34,13 @@ export async function initDB() {
       await db.exec("BEGIN TRANSACTION");
 
       // Seed users
-      const hashedPassword1 = await bcrypt.hash("1234", 10);
       const user1 = await db.run(
-        "INSERT INTO users (name, email, password) VALUES (?, ?)",
+        "INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
         ["Diego", "diego@example.com", hashedPassword1]
       );
 
-      const hashedPassword2 = await bcrypt.hash("5678", 10);
       const user2 = await db.run(
-        "INSERT INTO users (name, email, password) VALUES (?, ?)",
+        "INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
         ["Lautaro", "lautaro@example.com", hashedPassword2]
       );
 

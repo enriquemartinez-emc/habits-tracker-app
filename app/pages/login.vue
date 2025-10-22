@@ -5,16 +5,25 @@ definePageMeta({
 
 const email = ref("");
 const password = ref("");
-const error = ref(null);
-const router = useRouter();
-const { login } = useAuth();
+const message = ref(null);
+const snackbar = ref(false);
 
 const handleLogin = async () => {
-  const result = await login(email.value, password.value);
-  if (result.error) {
-    error.value = result.error.message;
-  } else {
-    router.push("/dashboard");
+  try {
+    const response = await $fetch("/api/login", {
+      method: "POST",
+      body: { email: email.value, password: password.value },
+    });
+
+    if (!response.success) {
+      throw new Error("Login failed");
+    }
+
+    await navigateTo("/dashboard");
+  } catch (error) {
+    snackbar.value = true;
+    console.log(error);
+    message.value = "Login failed in catch";
   }
 };
 </script>
@@ -34,7 +43,13 @@ const handleLogin = async () => {
           />
           <v-btn type="submit" color="primary" block>Login</v-btn>
         </v-form>
-        <v-alert v-if="error" type="error" class="mt-4">{{ error }}</v-alert>
+        <v-snackbar
+          v-model="snackbar"
+          class="elevation-24"
+          color="deep-purple-accent-4"
+        >
+          {{ message }}
+        </v-snackbar>
       </v-card-text>
     </v-card>
   </v-container>

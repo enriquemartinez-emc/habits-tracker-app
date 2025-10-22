@@ -1,6 +1,7 @@
 <script setup>
-const { user, logout } = useAuth();
-if (!user.value) await navigateTo("/login");
+definePageMeta({
+  middleware: ["auth"],
+});
 
 const { data: habits, refresh } = await useFetch("/api/habits");
 
@@ -16,10 +17,10 @@ const toggleHabit = async (id) => {
   <v-container>
     <v-row>
       <v-col cols="12" md="6">
-        <HabitChart :habits="habits" />
+        <!-- <HabitChart :habits="habits" /> -->
       </v-col>
       <v-col cols="12" md="6">
-        <v-card title="Your Habits">
+        <!-- <v-card title="Your Habits">
           <v-list>
             <v-list-item v-for="habit in habits" :key="habit.id">
               <v-checkbox
@@ -33,9 +34,8 @@ const toggleHabit = async (id) => {
               >
             </v-list-item>
           </v-list>
-        </v-card>
-        <AddHabitForm @added="refresh" />
-        <v-btn class="mt-4" color="error" @click="logout">Logout</v-btn>
+        </v-card> -->
+        <!-- <AddHabitForm @added="refresh" /> -->
       </v-col>
     </v-row>
   </v-container>
