@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
   const db = await getDB();
 
   await db.run(
-    "UPDATE habits SET completed = NOT completed WHERE id = ? AND user_id = ?",
+    "UPDATE habits SET completed = completed + 1 WHERE id = ? AND user_id = ?",
     [id, session.user.id]
   );
 

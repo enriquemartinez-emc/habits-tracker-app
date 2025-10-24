@@ -1,5 +1,8 @@
 <script setup>
 const { clear, user } = useUserSession();
+const theme = useTheme();
+const isDarkTheme = computed(() => theme.current.value.dark);
+
 const drawer = ref(true);
 
 async function handleLogout() {
@@ -11,61 +14,69 @@ async function handleLogout() {
 <template>
   <v-app>
     <v-layout class="rounded rounded-md border">
-      <AuthState v-slot="{ loggedIn }">
-        <v-navigation-drawer v-model="drawer" permanent>
-          <template v-slot:prepend>
-            <v-list-item
-              v-if="loggedIn"
-              lines="two"
-              prepend-avatar="https://randomuser.me/api/portraits/men/81.jpg"
-              subtitle="Logged in"
-              :title="user.name"
-            ></v-list-item>
-          </template>
-
-          <v-divider></v-divider>
-          <v-list color="transparent" nav>
-            <v-list-item
-              prepend-icon="mdi-view-dashboard"
-              title="Dashboard"
-              link
-            ></v-list-item>
-            <v-list-item
-              prepend-icon="mdi-account-box"
-              title="Account"
-              link
-            ></v-list-item>
-            <v-list-item
-              prepend-icon="mdi-gavel"
-              title="Admin"
-              link
-            ></v-list-item>
-          </v-list>
-
-          <template v-slot:append>
-            <div class="pa-2">
-              <v-btn
-                v-if="loggedIn"
-                color="primary"
-                block
-                @click="handleLogout"
-              >
-                Logout
-              </v-btn>
-            </div>
-          </template>
-        </v-navigation-drawer>
-      </AuthState>
-
       <v-app-bar color="primary">
         <v-app-bar-nav-icon
           variant="text"
           @click.stop="drawer = !drawer"
         ></v-app-bar-nav-icon>
         <v-toolbar-title>Habits Tracker</v-toolbar-title>
+
+        <v-btn icon @click="theme.toggle()">
+          <v-icon>{{
+            isDarkTheme ? "mdi-white-balance-sunny" : "mdi-moon-waning-crescent"
+          }}</v-icon>
+          <v-tooltip activator="parent" location="bottom"
+            >Change theme</v-tooltip
+          >
+        </v-btn>
       </v-app-bar>
 
-      <v-main class="d-flex align-center justify-center">
+      <AuthState v-slot="{ loggedIn }">
+        <v-navigation-drawer v-model="drawer">
+          <v-list nav>
+            <v-list-item
+              prepend-icon="mdi-view-dashboard"
+              title="Dashboard"
+              to="/dashboard"
+              link
+            ></v-list-item>
+            <v-list-item
+              prepend-icon="mdi-list-status"
+              title="Habits"
+              to="/habits"
+              link
+            ></v-list-item>
+          </v-list>
+
+          <template v-slot:append>
+            <v-divider></v-divider>
+            <div class="pa-2">
+              <v-list-item
+                v-if="loggedIn"
+                lines="two"
+                subtitle="Logged in"
+                :title="user.name"
+              >
+                <template v-slot:prepend>
+                  <v-avatar color="primary">
+                    <v-icon color="white">mdi-account</v-icon>
+                  </v-avatar>
+                </template>
+                <template v-slot:append>
+                  <v-btn variant="text" icon @click="handleLogout">
+                    <v-icon>mdi-logout</v-icon>
+                    <v-tooltip activator="parent" location="bottom"
+                      >Logout</v-tooltip
+                    >
+                  </v-btn>
+                </template></v-list-item
+              >
+            </div>
+          </template>
+        </v-navigation-drawer>
+      </AuthState>
+
+      <v-main class="d-flex justify-center">
         <v-container>
           <v-row>
             <v-col cols="12">

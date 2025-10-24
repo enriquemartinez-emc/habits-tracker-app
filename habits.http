@@ -2,4 +2,4 @@ GET http://localhost:3000/api/habits
 
 ###
 
-GET http://localhost:3000/api/init
+POST http://localhost:3000/api/init

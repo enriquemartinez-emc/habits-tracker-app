@@ -1,5 +1,4 @@
 import { getDB } from "./db";
-import crypto from "crypto";
 
 export async function initDB(hashedPassword1, hashedPassword2) {
   console.log("Database tables creation initiated.");
@@ -20,6 +19,8 @@ export async function initDB(hashedPassword1, hashedPassword2) {
       name TEXT NOT NULL,
       description TEXT,
       frequency TEXT NOT NULL,
+      goal INTEGER NOT NULL DEFAULT 1,
+      unit TEXT NOT NULL DEFAULT 'times',
       completed INTEGER DEFAULT 0,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
       user_id INTEGER NOT NULL,
@@ -46,20 +47,38 @@ export async function initDB(hashedPassword1, hashedPassword2) {
 
       // Seed habits
       await db.run(
-        "INSERT INTO habits (name, description, frequency, completed, user_id) VALUES (?, ?, ?, ?, ?)",
-        ["Morning Run", "Run 5km every morning", "Daily", 0, user1.lastID]
+        "INSERT INTO habits (name, description, goal, unit, frequency, completed, user_id) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        [
+          "Morning Run",
+          "Run 5km every morning",
+          5,
+          "kms",
+          "Daily",
+          0,
+          user1.lastID,
+        ]
       );
 
       await db.run(
-        "INSERT INTO habits (name, description, frequency, completed, user_id) VALUES (?, ?, ?, ?, ?)",
-        ["Read Book", "Read 30 pages of a book", "Daily", 1, user1.lastID]
+        "INSERT INTO habits (name, description, goal, unit, frequency, completed, user_id) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        [
+          "Read Book",
+          "Read 30 pages of a book",
+          30,
+          "pages",
+          "Daily",
+          1,
+          user1.lastID,
+        ]
       );
 
       await db.run(
-        "INSERT INTO habits (name, description, frequency, completed, user_id) VALUES (?, ?, ?, ?, ?)",
+        "INSERT INTO habits (name, description, goal, unit, frequency, completed, user_id) VALUES (?, ?, ?, ?, ?, ?, ?)",
         [
           "Meditation",
           "Meditate 5 minutes a day in the morning",
+          5,
+          "minutes",
           "Weekly",
           0,
           user2.lastID,
