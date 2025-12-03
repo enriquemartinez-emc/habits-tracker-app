@@ -23,7 +23,7 @@ const handleLogin = async () => {
     }
 
     await fetch();
-    await navigateTo("/dashboard");
+    await navigateTo("/");
   } catch (error) {
     snackbar.value = true;
     console.log(error);
