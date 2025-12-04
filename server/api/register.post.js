@@ -2,6 +2,11 @@ import { getDB } from "~~/server/utils/db";
 import bcrypt from "bcrypt";
 
 export default defineEventHandler(async (event) => {
+  const session = await getUserSession(event);
+  if (!session.user) {
+    throw createError({ statusCode: 401, statusMessage: "Unauthorized" });
+  }
+
   const body = await readBody(event);
   const { name, email, password } = body;
 

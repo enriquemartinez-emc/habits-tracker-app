@@ -1,4 +1,8 @@
 <script setup>
+const { data: preconfigured } = await useFetch("/api/habits/preconfigured");
+
+const mode = ref("custom");
+const selectedPreconfigured = ref(null);
 const name = ref("");
 const description = ref("");
 const frequency = ref("daily");
@@ -8,70 +12,98 @@ const unit = ref("times");
 const units = ["times", "minutes", "liters", "pages", "kms", "steps", "hours"];
 
 async function addHabit() {
-  await $fetch("/api/habits ", {
-    method: "POST",
-    body: {
-      name: name.value,
-      description: description.value,
-      frequency: frequency.value,
-      goal: goal.value,
-      unit: unit.value,
-    },
-  });
+  if (mode.value === "preconfigured" && selectedPreconfigured.value) {
+    await $fetch("/api/habits", {
+      method: "POST",
+      body: {
+        type: "preconfigured",
+        habitId: selectedPreconfigured.value.id,
+      },
+    });
+  } else {
+    await $fetch("/api/habits", {
+      method: "POST",
+      body: {
+        type: "custom",
+        name: name.value,
+        description: description.value,
+        frequency: frequency.value,
+        goal: goal.value,
+        unit: unit.value,
+      },
+    });
+  }
 
-  await navigateTo("/dashboard");
+  await navigateTo("/");
 }
 </script>
 
 <template>
   <v-container>
-    <v-row>
-      <v-col cols="12">
-        <v-card class="pa-6" elevation="2" max-width="600" mx-auto>
-          <v-card-title>Add New Habit</v-card-title>
-          <v-card-text>
-            <v-form @submit.prevent="addHabit">
-              <v-text-field
-                v-model="name"
-                label="Habit Name"
-                variant="outlined"
-                required
-              />
-              <v-textarea
-                variant="outlined"
-                v-model="description"
-                label="Description"
-                rows="2"
-              />
-              <v-select
-                variant="outlined"
-                v-model="frequency"
-                label="Frequency"
-                :items="['daily', 'weekly', 'monthly']"
-                required
-              />
-              <v-text-field
-                v-model.number="goal"
-                label="Goal"
-                type="number"
-                min="1"
-                variant="outlined"
-                required
-              />
-              <v-select
-                variant="outlined"
-                v-model="unit"
-                label="Unit"
-                :items="units"
-                required
-              />
-              <v-btn type="submit" color="primary" class="mt-4" block>
-                Add Habit
-              </v-btn>
-            </v-form>
-          </v-card-text>
-        </v-card>
-      </v-col>
-    </v-row>
+    <v-card class="pa-6" elevation="2" max-width="600" mx-auto>
+      <v-card-title>Add New Habit</v-card-title>
+      <v-card-text>
+        <v-form @submit.prevent="addHabit">
+          <v-btn-toggle v-model="mode" mandatory class="mb-4">
+            <v-btn value="custom">Custom Habit</v-btn>
+            <v-btn value="preconfigured">Preconfigured Habit</v-btn>
+          </v-btn-toggle>
+
+          <div v-if="mode === 'preconfigured'">
+            <v-select
+              v-model="selectedPreconfigured"
+              :items="preconfigured"
+              item-title="name"
+              item-value="id"
+              label="Choose a preconfigured habit"
+              variant="outlined"
+              return-object
+              required
+            />
+          </div>
+
+          <div v-else>
+            <v-text-field
+              v-model="name"
+              label="Habit Name"
+              variant="outlined"
+              required
+            />
+            <v-textarea
+              v-model="description"
+              label="Description"
+              variant="outlined"
+              rows="2"
+            />
+            <v-select
+              v-model="frequency"
+              :items="['daily', 'weekly', 'monthly']"
+              label="Frequency"
+              variant="outlined"
+              required
+            />
+            <v-text-field
+              v-model.number="goal"
+              label="Goal"
+              type="number"
+              min="1"
+              variant="outlined"
+              required
+            />
+            <v-select
+              v-model="unit"
+              :items="units"
+              label="Unit"
+              variant="outlined"
+              required
+            />
+          </div>
+
+          <v-btn type="submit" color="primary" class="mt-4" block
+            >Add Habit</v-btn
+          >
+        </v-form>
+      </v-card-text>
+    </v-card>
   </v-container>
 </template>

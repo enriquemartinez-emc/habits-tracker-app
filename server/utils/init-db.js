@@ -4,7 +4,6 @@ export async function initDB(hashedPassword1, hashedPassword2) {
   console.log("Database tables creation initiated.");
   const db = await getDB();
 
-  // Create tables (idempotent: IF NOT EXISTS)
   await db.exec(`
     CREATE TABLE IF NOT EXISTS users (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -21,10 +20,18 @@ export async function initDB(hashedPassword1, hashedPassword2) {
       frequency TEXT NOT NULL,
       goal INTEGER NOT NULL DEFAULT 1,
       unit TEXT NOT NULL DEFAULT 'times',
+      is_default INTEGER NOT NULL DEFAULT 0,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE IF NOT EXISTS user_habits (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL,
+      habit_id INTEGER NOT NULL,
       completed INTEGER DEFAULT 0,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-      user_id INTEGER NOT NULL,
-      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+      FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+      FOREIGN KEY (habit_id) REFERENCES habits(id) ON DELETE CASCADE
     );
   `);
 
@@ -39,50 +46,43 @@ export async function initDB(hashedPassword1, hashedPassword2) {
         "INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
         ["Diego", "diego@example.com", hashedPassword1]
       );
-
       const user2 = await db.run(
         "INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
         ["Lautaro", "lautaro@example.com", hashedPassword2]
       );
 
-      // Seed habits
-      await db.run(
-        "INSERT INTO habits (name, description, goal, unit, frequency, completed, user_id) VALUES (?, ?, ?, ?, ?, ?, ?)",
-        [
-          "Morning Run",
-          "Run 5km every morning",
-          5,
-          "kms",
-          "Daily",
-          0,
-          user1.lastID,
-        ]
+      // Seed preconfigured habits (global, is_default=1)
+      const runHabit = await db.run(
+        "INSERT INTO habits (name, description, frequency, goal, unit, is_default) VALUES (?, ?, ?, ?, ?, 1)",
+        ["Morning Run", "Run 5km every morning", "daily", 5, "kms"]
       );
-
-      await db.run(
-        "INSERT INTO habits (name, description, goal, unit, frequency, completed, user_id) VALUES (?, ?, ?, ?, ?, ?, ?)",
-        [
-          "Read Book",
-          "Read 30 pages of a book",
-          30,
-          "pages",
-          "Daily",
-          1,
-          user1.lastID,
-        ]
+      const readHabit = await db.run(
+        "INSERT INTO habits (name, description, frequency, goal, unit, is_default) VALUES (?, ?, ?, ?, ?, 1)",
+        ["Read Book", "Read 30 pages of a book", "daily", 30, "pages"]
       );
-
-      await db.run(
-        "INSERT INTO habits (name, description, goal, unit, frequency, completed, user_id) VALUES (?, ?, ?, ?, ?, ?, ?)",
+      const meditateHabit = await db.run(
+        "INSERT INTO habits (name, description, frequency, goal, unit, is_default) VALUES (?, ?, ?, ?, ?, 1)",
         [
           "Meditation",
           "Meditate 5 minutes a day in the morning",
+          "weekly",
           5,
           "minutes",
-          "Weekly",
-          0,
-          user2.lastID,
         ]
+      );
+
+      // Link some habits to users (user_habits)
+      await db.run(
+        "INSERT INTO user_habits (user_id, habit_id, completed) VALUES (?, ?, ?)",
+        [user1.lastID, runHabit.lastID, 0]
+      );
+      await db.run(
+        "INSERT INTO user_habits (user_id, habit_id, completed) VALUES (?, ?, ?)",
+        [user1.lastID, readHabit.lastID, 1]
+      );
+      await db.run(
+        "INSERT INTO user_habits (user_id, habit_id, completed) VALUES (?, ?, ?)",
+        [user2.lastID, meditateHabit.lastID, 0]
       );
 
       await db.exec("COMMIT");
