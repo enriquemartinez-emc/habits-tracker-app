@@ -28,13 +28,13 @@ onNuxtReady(() => {
 });
 
 function cycleFacts() {
-  setTimeout(() => {
+  const interval = setInterval(() => {
     index++;
     if (index < funFacts.value.length) {
       currentFact.value = funFacts.value[index];
-      cycleFacts();
     } else {
       showSnackbars.value = false;
+      clearInterval(interval);
     }
   }, 4000);
 }
@@ -115,7 +115,7 @@ function shareHabit(habit) {
               <template #activator="{ props }">
                 <v-btn
                   icon="mdi-plus"
-                  :color="habit.completed >= habit.goal ? 'success' : 'error'"
+                  color="primary"
                   v-bind="props"
                   variant="tonal"
                   @click.stop="completeHabit(habit.id)"
@@ -126,7 +126,7 @@ function shareHabit(habit) {
               <template #activator="{ props }">
                 <v-btn
                   icon="mdi-delete"
-                  color="error"
+                  color="primary"
                   v-bind="props"
                   variant="tonal"
                   @click.stop="deleteHabit(habit.id)"
