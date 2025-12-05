@@ -12,7 +12,7 @@ onNuxtReady(() => {
     } else {
       // Real clock mode
       const hour = new Date().getHours();
-      theme.change(hour >= 17 || hour < 6 ? "dark" : "light");
+      theme.change(hour >= 18 || hour < 6 ? "dark" : "light");
     }
   };
 

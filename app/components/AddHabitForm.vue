@@ -40,7 +40,7 @@ async function addHabit() {
 
 <template>
   <v-container>
-    <v-card class="pa-6" elevation="2" max-width="600" mx-auto>
+    <v-card elevation="2" max-width="600" mx-auto>
       <v-card-title>Add New Habit</v-card-title>
       <v-card-text>
         <v-form @submit.prevent="addHabit">
