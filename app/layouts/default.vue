@@ -1,22 +1,13 @@
 <script setup>
 const { clear, user } = useUserSession();
 const theme = useTheme();
-const isDarkTheme = computed(() => theme.current.value.dark);
-const TEST_MODE = useRuntimeConfig().public.testMode;
 
 onNuxtReady(() => {
   const updateTheme = () => {
-    if (TEST_MODE) {
-      // Flip every minute
-      theme.change(isDarkTheme.value ? "light" : "dark");
-    } else {
-      // Real clock mode
-      const hour = new Date().getHours();
-      theme.change(hour >= 18 || hour < 6 ? "dark" : "light");
-    }
+    const hour = new Date().getHours();
+    theme.change(hour >= 18 || hour < 6 ? "dark" : "light");
   };
 
-  //updateTheme();
   setInterval(updateTheme, 60 * 1000);
 });
 
