@@ -71,6 +71,11 @@ export async function initDB(hashedPassword1, hashedPassword2) {
         ["Meditación", "Meditar 5 minutos cada mañana", "semanal", 5, "minutos"]
       );
 
+      const hydrateHabit = await db.run(
+        "INSERT INTO habits (name, description, frequency, goal, unit, is_default) VALUES (?, ?, ?, ?, ?, 1)",
+        ["Beber agua", "Hidratarse diariamente", "diario", 5, "litros"]
+      );
+
       // Link some habits to users (user_habits)
       await db.run(
         "INSERT INTO user_habits (user_id, habit_id, completed) VALUES (?, ?, ?)",
@@ -78,7 +83,11 @@ export async function initDB(hashedPassword1, hashedPassword2) {
       );
       await db.run(
         "INSERT INTO user_habits (user_id, habit_id, completed) VALUES (?, ?, ?)",
-        [user1.lastID, readHabit.lastID, 1]
+        [user1.lastID, readHabit.lastID, 0]
+      );
+      await db.run(
+        "INSERT INTO user_habits (user_id, habit_id, completed) VALUES (?, ?, ?)",
+        [user1.lastID, hydrateHabit.lastID, 0]
       );
       await db.run(
         "INSERT INTO user_habits (user_id, habit_id, completed) VALUES (?, ?, ?)",

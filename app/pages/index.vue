@@ -36,7 +36,7 @@ function cycleFacts() {
     } else {
       showSnackbars.value = false;
     }
-  }, 3000);
+  }, 4000);
 }
 
 async function completeHabit(id) {
@@ -148,7 +148,12 @@ function shareHabit(habit) {
         </v-card>
       </v-col>
     </v-row>
-    <v-snackbar v-model="showSnackbars" :color="currentFact.color" timeout="-1">
+    <v-snackbar
+      location="right top"
+      v-model="showSnackbars"
+      :color="currentFact.color"
+      timeout="-1"
+    >
       {{ currentFact.text }}
     </v-snackbar>
   </v-container>
