@@ -1,44 +1,44 @@
 export const funFacts = {
   units: {
     kms: [
-      "Walking 1 km burns about 50 calories.",
-      "Running regularly can improve cardiovascular health.",
-      "The longest marathon ever lasted over 54 hours!",
+      "Caminar 1 km quema aproximadamente 50 calorías.",
+      "Correr regularmente puede mejorar la salud cardiovascular.",
+      "¡El maratón más largo duró más de 54 horas!",
     ],
-    liters: [
-      "Your body is about 60% water.",
-      "Drinking 2 liters of water daily helps maintain hydration.",
-      "Coffee is about 98% water.",
+    litros: [
+      "Tu cuerpo es aproximadamente 60% agua.",
+      "Beber 2 litros de agua al día ayuda a mantener la hidratación.",
+      "El café es aproximadamente 98% agua.",
     ],
-    pages: [
-      "Reading reduces stress by up to 68%.",
-      "The average novel has around 300 pages.",
-      "Reading 20 pages a day means 7,300 pages a year!",
+    páginas: [
+      "Leer reduce el estrés hasta en un 68%.",
+      "La novela promedio tiene alrededor de 300 páginas.",
+      "Leer 20 páginas al día significa 7,300 páginas al año.",
     ],
-    times: [
-      "Repeating a habit 21 times can help form it.",
-      "Consistency beats intensity in habit building.",
-      "Small daily actions compound into big results.",
+    veces: [
+      "Repetir un hábito 21 veces puede ayudar a formarlo.",
+      "La constancia supera a la intensidad en la construcción de hábitos.",
+      "Pequeñas acciones diarias se convierten en grandes resultados.",
     ],
   },
   names: {
-    Running: [
-      "Running boosts endorphins and mood.",
-      "Marathon runners burn about 2,600 calories.",
+    Correr: [
+      "Correr aumenta las endorfinas y mejora el estado de ánimo.",
+      "Los corredores de maratón queman alrededor de 2,600 calorías.",
     ],
-    Reading: [
-      "Reading improves empathy and imagination.",
-      "Book lovers live longer, studies suggest.",
+    Leer: [
+      "Leer mejora la empatía y la imaginación.",
+      "Los amantes de los libros viven más tiempo, según estudios.",
     ],
   },
   frequency: {
-    daily: [
-      "Daily habits compound into big results.",
-      "Consistency is the secret to success.",
+    diario: [
+      "Los hábitos diarios se convierten en grandes resultados.",
+      "La constancia es el secreto del éxito.",
     ],
-    weekly: [
-      "Weekly habits help balance effort and recovery.",
-      "A weekly rhythm keeps you steady.",
+    semanal: [
+      "Los hábitos semanales ayudan a equilibrar esfuerzo y recuperación.",
+      "Un ritmo semanal te mantiene constante.",
     ],
   },
 };

@@ -5,11 +5,19 @@ const mode = ref("custom");
 const selectedPreconfigured = ref(null);
 const name = ref("");
 const description = ref("");
-const frequency = ref("daily");
+const frequency = ref("diario");
 const goal = ref(1);
-const unit = ref("times");
+const unit = ref("veces");
 
-const units = ["times", "minutes", "liters", "pages", "kms", "steps", "hours"];
+const units = [
+  "veces",
+  "minutos",
+  "litros",
+  "páginas",
+  "kms",
+  "pasos",
+  "horas",
+];
 
 async function addHabit() {
   if (mode.value === "preconfigured" && selectedPreconfigured.value) {
@@ -41,12 +49,12 @@ async function addHabit() {
 <template>
   <v-container>
     <v-card elevation="2" max-width="600" mx-auto>
-      <v-card-title>Add New Habit</v-card-title>
+      <v-card-title>Agregue nuevo h&aacutebito</v-card-title>
       <v-card-text>
         <v-form @submit.prevent="addHabit">
           <v-btn-toggle v-model="mode" mandatory class="mb-4">
-            <v-btn value="custom">Custom Habit</v-btn>
-            <v-btn value="preconfigured">Preconfigured Habit</v-btn>
+            <v-btn value="custom">Personalizado</v-btn>
+            <v-btn value="preconfigured">Predeterminado</v-btn>
           </v-btn-toggle>
 
           <div v-if="mode === 'preconfigured'">
@@ -55,7 +63,7 @@ async function addHabit() {
               :items="preconfigured"
               item-title="name"
               item-value="id"
-              label="Choose a preconfigured habit"
+              label="Escoja un habito predeterminado"
               variant="outlined"
               return-object
               required
@@ -65,26 +73,26 @@ async function addHabit() {
           <div v-else>
             <v-text-field
               v-model="name"
-              label="Habit Name"
+              label="Nombre"
               variant="outlined"
               required
             />
             <v-textarea
               v-model="description"
-              label="Description"
+              label="Descripcion"
               variant="outlined"
               rows="2"
             />
             <v-select
               v-model="frequency"
-              :items="['daily', 'weekly', 'monthly']"
-              label="Frequency"
+              :items="['diario', 'semanal', 'mensual']"
+              label="Frecuencia"
               variant="outlined"
               required
             />
             <v-text-field
               v-model.number="goal"
-              label="Goal"
+              label="Meta"
               type="number"
               min="1"
               variant="outlined"
@@ -93,14 +101,14 @@ async function addHabit() {
             <v-select
               v-model="unit"
               :items="units"
-              label="Unit"
+              label="Unidad"
               variant="outlined"
               required
             />
           </div>
 
           <v-btn type="submit" color="primary" class="mt-4" block
-            >Add Habit</v-btn
+            >Agregue H&aacutebito</v-btn
           >
         </v-form>
       </v-card-text>

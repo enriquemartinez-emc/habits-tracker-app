@@ -36,16 +36,9 @@ async function handleLogout() {
           variant="text"
           @click.stop="drawer = !drawer"
         ></v-app-bar-nav-icon>
-        <v-toolbar-title>Habits Tracker</v-toolbar-title>
-
-        <v-btn icon @click="theme.toggle()">
-          <v-icon>{{
-            isDarkTheme ? "mdi-white-balance-sunny" : "mdi-moon-waning-crescent"
-          }}</v-icon>
-          <v-tooltip activator="parent" location="bottom"
-            >Change theme</v-tooltip
-          >
-        </v-btn>
+        <v-toolbar-title
+          >Aplicaci&oacuten de Seguimiento de H&aacutebitos</v-toolbar-title
+        >
       </v-app-bar>
 
       <AuthState v-slot="{ loggedIn }">
@@ -53,13 +46,13 @@ async function handleLogout() {
           <v-list nav>
             <v-list-item
               prepend-icon="mdi-view-dashboard"
-              title="Dashboard"
+              title="Principal"
               to="/"
               link
             ></v-list-item>
             <v-list-item
               prepend-icon="mdi-list-status"
-              title="Habits"
+              title="Habitos"
               to="/habits"
               link
             ></v-list-item>

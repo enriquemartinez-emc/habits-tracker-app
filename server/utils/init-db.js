@@ -19,7 +19,7 @@ export async function initDB(hashedPassword1, hashedPassword2) {
       description TEXT,
       frequency TEXT NOT NULL,
       goal INTEGER NOT NULL DEFAULT 1,
-      unit TEXT NOT NULL DEFAULT 'times',
+      unit TEXT NOT NULL DEFAULT 'veces',
       is_default INTEGER NOT NULL DEFAULT 0,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     );
@@ -51,24 +51,24 @@ export async function initDB(hashedPassword1, hashedPassword2) {
         ["Lautaro", "lautaro@example.com", hashedPassword2]
       );
 
-      // Seed preconfigured habits (global, is_default=1)
+      // Seed preconfigured habits (global, is_default=1) in Spanish
       const runHabit = await db.run(
         "INSERT INTO habits (name, description, frequency, goal, unit, is_default) VALUES (?, ?, ?, ?, ?, 1)",
-        ["Morning Run", "Run 5km every morning", "daily", 5, "kms"]
+        ["Correr por la mañana", "Correr 5 km cada mañana", "diario", 5, "kms"]
       );
       const readHabit = await db.run(
         "INSERT INTO habits (name, description, frequency, goal, unit, is_default) VALUES (?, ?, ?, ?, ?, 1)",
-        ["Read Book", "Read 30 pages of a book", "daily", 30, "pages"]
+        [
+          "Leer un libro",
+          "Leer 30 páginas de un libro",
+          "diario",
+          30,
+          "páginas",
+        ]
       );
       const meditateHabit = await db.run(
         "INSERT INTO habits (name, description, frequency, goal, unit, is_default) VALUES (?, ?, ?, ?, ?, 1)",
-        [
-          "Meditation",
-          "Meditate 5 minutes a day in the morning",
-          "weekly",
-          5,
-          "minutes",
-        ]
+        ["Meditación", "Meditar 5 minutos cada mañana", "semanal", 5, "minutos"]
       );
 
       // Link some habits to users (user_habits)
